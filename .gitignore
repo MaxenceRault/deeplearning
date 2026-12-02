@@ -1,0 +1,18 @@
+# Le dépôt ne contient que le projet Stanford Cars.
+
+# données (2 Go, téléchargées automatiquement par le notebook) et poids des modèles
+data/
+checkpoints_cars/
+*.pt
+*.pth
+
+# autres travaux (CIFAR-10, micrograd, cours) gardés en local
+runs/
+CIFAR10.ipynb
+micrograd.ipynb
+01_transfert_learning.ipynb
+
+# fichiers système / Jupyter
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
