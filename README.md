@@ -18,6 +18,22 @@ Tout le code est dans [`StanfordCars.ipynb`](StanfordCars.ipynb).
 Les données ne sont pas sur GitHub (2 Go, trop lourd).
 Le notebook les télécharge tout seul au premier lancement.
 
+![Exemples d'images](images/exemples_images.png)
+
+### Exploration
+
+Photos par modèle : entre 24 et 68. Les classes sont équilibrées.
+
+![Répartition des classes](images/repartition_classes.png)
+
+Marques, années, carrosseries : la plupart des voitures datent de 2007 à 2012.
+
+![Marques, années, carrosseries](images/marques_annees_carrosseries.png)
+
+Tailles des images : très variées (de 78 à 7 800 px de large). On les redimensionne toutes.
+
+![Tailles des images](images/tailles_images.png)
+
 ## Les étapes
 
 1. **Explorer** les données : photos par modèle, par marque, par année, tailles des images.
@@ -33,6 +49,10 @@ Le notebook les télécharge tout seul au premier lancement.
    - on ré-entraîne tout le réseau.
 5. **Comparer** les modèles.
 6. **Suivre** l'entraînement dans TensorBoard.
+
+Augmentation de données : une photo, 7 variantes aléatoires.
+
+![Augmentation](images/augmentation.png)
 
 ## Lancer le projet
 
@@ -69,6 +89,19 @@ Accuracy sur le test. Au hasard, on aurait 0,5 %.
 
 Top-5 : la bonne réponse est dans les 5 propositions du modèle.
 
+![Benchmark](images/benchmark.png)
+
+### Courbes d'entraînement
+
+Les mêmes données que dans TensorBoard (`runs_cars/`).
+
+![Courbes d'entraînement](images/courbes_entrainement.png)
+
+- Vert et orange (fine-tuning) : montent vite et haut.
+- Violet (ResNet18 de zéro) : stagne 8 epochs, puis décolle.
+- Gris et rose (MLP, CNN) : restent tout en bas.
+- Rouge (lr 1e-2) : bloqué à 1 %.
+
 ## Analyse
 
 **Les petits modèles de zéro ne marchent pas.**
@@ -86,9 +119,19 @@ Gelé, il fait 24 % en 1 seconde.
 Il sait reconnaître « une voiture de sport », pas « une Audi S5 2012 ».
 Il faut ré-entraîner au moins le dernier bloc : 44,5 %.
 
+Ce que voit ResNet18 ImageNet sans ré-entraînement :
+
+![ImageNet tel quel](images/imagenet_tel_quel.png)
+
+Les stratégies de transfer learning, epoch par epoch :
+
+![Stratégies](images/strategies_transfer.png)
+
 **Peu de données ? Le transfer learning aide.**
 Avec 10 photos par modèle, le réseau gelé fait 14 %.
 C'est plus que le petit CNN avec toutes les photos.
+
+![Courbe d'apprentissage](images/courbe_apprentissage.png)
 
 **Le learning rate doit être petit.**
 Avec 1e-2, le réseau oublie ImageNet : 1,5 %.
@@ -98,6 +141,10 @@ Avec 1e-4, il garde ce qu'il sait : 50,6 %.
 Le meilleur modèle trouve la bonne marque 64 % du temps.
 Il confond surtout le même modèle d'années différentes,
 ou des voitures presque identiques (Chevrolet Express et GMC Savana).
+
+Exemples (vert = juste, rouge = faux) :
+
+![Exemples de prédictions](images/exemples_predictions.png)
 
 ## Conclusion
 
